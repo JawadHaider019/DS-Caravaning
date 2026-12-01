@@ -16,13 +16,56 @@ export const siteContent = {
     hrb: 'HRB 19235',
     registerCourt: 'Amtsgericht Krefeld',
     vatId: 'DE329543959',
-    copyrightYear: '2026',
+    // Das Copyright-Jahr wird im Footer automatisch ermittelt.
   },
 
   email: {
     user: 'info',
     domain: 'ds-caravaning.de',
     subject: 'Anfrage über die Website',
+  },
+
+  // --------------------------------------------------------------------------
+  // 1b. RECHTLICHE ANGABEN (Impressum & Datenschutzerklärung)
+  // --------------------------------------------------------------------------
+  //
+  // ⚠️  VOR DEM LIVE-GANG AUSFÜLLEN
+  //
+  // Alle mit «...» markierten Werte sind Platzhalter und erscheinen sonst
+  // wörtlich auf der Website. Die Felder unter `hosting` stehen im
+  // Hosting-Vertrag bzw. im Auftragsverarbeitungsvertrag (AVV) des Anbieters.
+  //
+  // Dieser Text ist ein sorgfältig erstellter Entwurf, aber keine
+  // Rechtsberatung — bitte vor der Veröffentlichung anwaltlich prüfen lassen.
+  // --------------------------------------------------------------------------
+  legal: {
+    // Optional. Leer lassen, wenn keine Telefonnummer veröffentlicht werden
+    // soll — Impressum und Datenschutz blenden die Zeile dann aus.
+    phone: '',
+
+    hosting: {
+      // z. B. 'Hetzner Online GmbH', 'IONOS SE', 'Netlify, Inc.'
+      provider: '«BITTE AUSFÜLLEN: Name des Hosting-Anbieters»',
+      // Vollständige Anschrift des Anbieters, einzeilig.
+      address: '«BITTE AUSFÜLLEN: Anschrift des Hosting-Anbieters»',
+      // Link zur Datenschutzerklärung des Anbieters.
+      privacyUrl: '«BITTE AUSFÜLLEN: URL der Datenschutzerklärung des Anbieters»',
+      // Speicherdauer der Server-Logfiles laut Anbieter, z. B. '7 Tage'.
+      logRetention: '«BITTE AUSFÜLLEN: Speicherdauer der Server-Logfiles»',
+      // Serverstandort, z. B. 'Deutschland' oder 'Europäische Union'.
+      serverLocation: '«BITTE AUSFÜLLEN: Serverstandort»',
+    },
+
+    // Zuständige Aufsichtsbehörde (Sitz des Unternehmens = Nordrhein-Westfalen).
+    // Bitte Anschrift vor dem Live-Gang auf Aktualität prüfen.
+    supervisoryAuthority: {
+      name: 'Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen',
+      address: 'Kavalleriestraße 2–4, 40213 Düsseldorf',
+      url: 'https://www.ldi.nrw.de',
+    },
+
+    // Erscheint als „Stand“ unter der Datenschutzerklärung.
+    privacyPolicyDate: '«BITTE AUSFÜLLEN: Stand, z. B. Dezember 2026»',
   },
 
   // --------------------------------------------------------------------------

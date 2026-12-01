@@ -4,6 +4,7 @@ import React from 'react';
 import { Calendar, UserCheck, Globe, Compass, ArrowUpRight, Check } from 'lucide-react';
 import { siteContent } from '@/data/content';
 import { ScrollReveal } from './ScrollReveal';
+import { scrollToElement } from '@/lib/scrollTo';
 
 const bentoCards = [
   {
@@ -41,13 +42,7 @@ const focusAreas = [
 export const AboutSection = () => {
   const { about, company } = siteContent;
 
-  const scrollToProjects = () => {
-    const el = document.getElementById('projekte');
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+  const scrollToProjects = () => scrollToElement('projekte');
 
   return (
     <section id="ueber-uns" className="py-12 sm:py-16 lg:py-20 bg-[#FFFFFF] w-full max-w-full overflow-hidden">

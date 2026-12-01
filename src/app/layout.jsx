@@ -1,5 +1,6 @@
 import { DM_Sans, League_Spartan } from 'next/font/google';
 import { CustomCursor } from '@/components/CustomCursor';
+import { MotionProvider } from '@/components/MotionProvider';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -91,8 +92,16 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="bg-[#FFFFFF] text-[#585828] antialiased selection:bg-[#A09048] selection:text-white">
-        <CustomCursor />
-        {children}
+        <a
+          href="#hauptinhalt"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10000] focus:inline-flex focus:items-center focus:px-5 focus:py-3 focus:rounded-full focus:bg-[#384808] focus:text-white focus:font-spartan focus:font-bold focus:text-sm focus:uppercase focus:tracking-wider focus:shadow-lg focus:no-underline"
+        >
+          Zum Hauptinhalt springen
+        </a>
+        <MotionProvider>
+          <CustomCursor />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

@@ -4,16 +4,16 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowUp, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { siteContent } from '@/data/content';
-import { useEmailLink } from '@/lib/useEmailLink';
+import { getEmailAddress, getMailtoHref } from '@/lib/email';
 import { ScrollReveal } from './ScrollReveal';
+import { scrollToTop } from '@/lib/scrollTo';
 
 export const Footer = () => {
   const { company, footer, navigation } = siteContent;
-  const { emailAddress, mailtoHref } = useEmailLink();
+  const emailAddress = getEmailAddress();
+  const mailtoHref = getMailtoHref(emailAddress);
+  const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="relative bg-gradient-to-b from-[#243004] via-[#172002] to-[#080B01] text-white border-t border-[#A09048]/35 w-full max-w-full overflow-hidden">
@@ -57,7 +57,7 @@ export const Footer = () => {
                 aria-label="E-Mail an DS-Caravaning GmbH senden"
               >
                 <Mail size={14} className="text-[#A09048] group-hover:scale-110 transition-transform" />
-                <span>{emailAddress || 'info@ds-caravaning.de'}</span>
+                <span>{emailAddress}</span>
               </a>
             </div>
           </div>
@@ -103,14 +103,34 @@ export const Footer = () => {
               <p className="text-[11px] text-[#F4F2E6]/60 pt-1">
                 {company.hrb} · {company.country}
               </p>
+
+              {/* CVB-Partnerschaft */}
+              <a
+                href={footer.cvbPartnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#889028]/20 hover:bg-[#889028]/30 border border-[#889028]/40 hover:border-[#A09048] text-[#F4F2E6] hover:text-white text-xs font-spartan font-bold uppercase tracking-wider transition-colors group/partner"
+              >
+                <ShieldCheck size={14} className="text-[#A09048] shrink-0" />
+                <span>CVB-Partner</span>
+                <span className="sr-only"> (öffnet in neuem Tab)</span>
+                <ArrowUpRight
+                  size={13}
+                  className="text-[#A09048] shrink-0 transition-transform group-hover/partner:translate-x-0.5 group-hover/partner:-translate-y-0.5"
+                />
+              </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar: Copyright, Legal Links & Back to Top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F4F2E6]/75">
-          <p>
-            © {company.copyrightYear} {company.name} · Alle Rechte vorbehalten.
+          {/*
+            Prerendered with the build year, re-rendered with the visitor's
+            actual year on hydration — hence suppressHydrationWarning.
+          */}
+          <p suppressHydrationWarning>
+            © {currentYear} {company.name} · Alle Rechte vorbehalten.
           </p>
 
           <div className="flex items-center gap-6">

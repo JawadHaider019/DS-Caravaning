@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { EmailText } from '@/components/EmailText';
+import { EmailLink } from '@/components/EmailLink';
 import { siteContent } from '@/data/content';
 
 export const metadata = {
@@ -11,12 +11,12 @@ export const metadata = {
 };
 
 export default function ImpressumPage() {
-  const { company } = siteContent;
+  const { company, legal } = siteContent;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Header />
-      <main className="flex-1 py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#F4F2E6]/60 to-[#FFFFFF]">
+      <main id="hauptinhalt" className="flex-1 py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#F4F2E6]/60 to-[#FFFFFF]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
           <Link
             href="/"
@@ -62,7 +62,13 @@ export default function ImpressumPage() {
                   Kontakt
                 </h2>
                 <p>
-                  E-Mail: <EmailText />
+                  E-Mail: <EmailLink />
+                  {legal.phone ? (
+                    <>
+                      <br />
+                      Telefon: {legal.phone}
+                    </>
+                  ) : null}
                 </p>
               </div>
 

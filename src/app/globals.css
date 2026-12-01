@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/*
+ * Tailwind v4 ships no `xs` breakpoint by default. The layout uses `xs:*`
+ * utilities for the small-phone step (hero type scale, CTA spacing, card
+ * widths), so the breakpoint has to be registered here or those utilities
+ * compile to nothing.
+ */
+@theme {
+  --breakpoint-xs: 30rem;
+}
+
 @layer base {
   :root {
     --color-dark-olive: #384808;
@@ -19,7 +29,10 @@
     letter-spacing: -0.01em;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    /* `clip` instead of `hidden`: it suppresses sideways overflow the same way
+       but does NOT make this element a scroll container, which would disable
+       `position: sticky` for every descendant (the pinned Projekte section). */
+    overflow-x: clip;
   }
 
   body {
@@ -28,7 +41,7 @@
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
   }
 

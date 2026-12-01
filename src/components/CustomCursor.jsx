@@ -2,11 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 export const CustomCursor = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [cursorType, setCursorType] = useState('default'); // 'default' | 'hover' | 'cta' | 'click'
   const [isTouchDevice, setIsTouchDevice] = useState(true);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -29,7 +31,7 @@ export const CustomCursor = () => {
     window.addEventListener('resize', checkPointer);
 
     const handleMouseMove = (e) => {
-      if (isTouchDevice) return;
+      if (isTouchDevice || prefersReducedMotion) return;
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
 
@@ -82,9 +84,12 @@ export const CustomCursor = () => {
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
       document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [isTouchDevice, isVisible, mouseX, mouseY]);
+  }, [isTouchDevice, isVisible, prefersReducedMotion, mouseX, mouseY]);
 
-  if (isTouchDevice || !isVisible) {
+  // A spring-trailing cursor that replaces the native pointer is exactly the
+  // kind of continuous motion `prefers-reduced-motion` is meant to suppress,
+  // so it is dropped entirely rather than shortened.
+  if (isTouchDevice || !isVisible || prefersReducedMotion) {
     return null;
   }
 

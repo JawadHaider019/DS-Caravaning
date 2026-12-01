@@ -3,15 +3,21 @@
 import React from 'react';
 import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { siteContent } from '@/data/content';
-import { useEmailLink } from '@/lib/useEmailLink';
+import { getEmailAddress, getMailtoHref } from '@/lib/email';
 import { ScrollReveal } from './ScrollReveal';
 
+/**
+ * Top padding is deliberately small: the pinned Projekte panel above ends with
+ * the cards centred in the viewport, which already leaves clear space below
+ * them. Bottom padding stays full, to separate the card from the footer.
+ */
 export const ContactSection = () => {
   const { contact, company } = siteContent;
-  const { emailAddress, mailtoHref } = useEmailLink();
+  const emailAddress = getEmailAddress();
+  const mailtoHref = getMailtoHref(emailAddress);
 
   return (
-    <section id="kontakt" className="py-14 sm:py-20 lg:py-24 bg-[#FFFFFF] w-full max-w-full overflow-hidden">
+    <section id="kontakt" className="pt-4 sm:pt-5 lg:pt-6 pb-14 sm:pb-20 lg:pb-24 bg-[#FFFFFF] w-full max-w-full overflow-hidden">
       <div className="w-full max-w-full px-4 sm:px-6 lg:px-10 xl:px-12">
         <ScrollReveal direction="up" distance={30} duration={0.7}>
           {/* Main Container with Full Olive & Black Gradient Background */}
@@ -62,7 +68,7 @@ export const ContactSection = () => {
                     <span className="w-6 h-6 rounded-full bg-[#384808] text-white flex items-center justify-center shrink-0">
                       <Mail size={12} />
                     </span>
-                    <span className="break-all">{emailAddress || 'info@ds-caravaning.de'}</span>
+                    <span className="break-all">{emailAddress}</span>
                   </a>
                 </div>
               </div>

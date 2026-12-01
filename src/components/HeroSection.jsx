@@ -4,13 +4,18 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Mail, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { siteContent } from '@/data/content';
-import { useEmailLink } from '@/lib/useEmailLink';
+import { getMailtoHref } from '@/lib/email';
+import { useFocusTrap } from '@/lib/useFocusTrap';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
+import { scrollToElement } from '@/lib/scrollTo';
 
 export const HeroSection = () => {
   const { hero, company, navigation } = siteContent;
-  const { mailtoHref } = useEmailLink();
+  const mailtoHref = getMailtoHref();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showStickyNav, setShowStickyNav] = useState(false);
+  const { containerRef } = useFocusTrap(mobileMenuOpen);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -34,7 +39,19 @@ export const HeroSection = () => {
     };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleMouseMove = (e) => {
+    // The parallax is driven by motion values rather than an `animate` prop,
+    // so MotionConfig's reducedMotion setting does not reach it — guard here.
+    if (prefersReducedMotion) return;
+
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(pointer: coarse)').matches
@@ -51,13 +68,17 @@ export const HeroSection = () => {
     mouseY.set(0);
   };
 
+  // If the preference is switched on mid-session, settle the parallax back to centre.
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      mouseX.set(0);
+      mouseY.set(0);
+    }
+  }, [prefersReducedMotion, mouseX, mouseY]);
+
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    scrollToElement(id);
   };
 
   return (
@@ -121,6 +142,7 @@ export const HeroSection = () => {
                   onClick={() => setMobileMenuOpen(true)}
                   className="md:hidden p-2 rounded-xl border border-[#A09048]/40 text-[#384808] cursor-pointer"
                   aria-label="Menü öffnen"
+                  aria-expanded={mobileMenuOpen}
                 >
                   <Menu size={19} />
                 </button>
@@ -231,6 +253,7 @@ export const HeroSection = () => {
                 onClick={() => setMobileMenuOpen(true)}
                 className="md:hidden p-2 rounded-xl border border-[#A09048]/40 bg-white/90 backdrop-blur-sm text-[#384808] hover:bg-[#F4F2E6] cursor-pointer shadow-sm"
                 aria-label="Menü öffnen"
+                aria-expanded={mobileMenuOpen}
               >
                 <Menu size={19} />
               </button>
@@ -347,11 +370,14 @@ export const HeroSection = () => {
               className="fixed inset-0 bg-black/65 backdrop-blur-xs cursor-pointer"
             />
             <motion.aside
+              ref={containerRef}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
               className="fixed top-0 right-0 bottom-0 w-[300px] max-w-[85vw] bg-[#172002] border-l border-[#A09048]/35 shadow-2xl flex flex-col justify-between p-6 text-white z-10"
+              role="dialog"
+              aria-modal="true"
               aria-label="Mobiles Menü"
             >
               <div className="space-y-6">

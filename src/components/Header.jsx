@@ -6,13 +6,16 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Mail, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { siteContent } from '@/data/content';
-import { useEmailLink } from '@/lib/useEmailLink';
+import { getMailtoHref } from '@/lib/email';
+import { useFocusTrap } from '@/lib/useFocusTrap';
+import { scrollToElement } from '@/lib/scrollTo';
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-  const { mailtoHref } = useEmailLink();
+  const mailtoHref = getMailtoHref();
+  const { containerRef } = useFocusTrap(mobileMenuOpen);
   const isHome = pathname === '/';
 
   useEffect(() => {
@@ -40,12 +43,7 @@ export const Header = () => {
     setMobileMenuOpen(false);
     if (!isHome) return; // Allow normal link navigation to /#id from legal pages
     e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -84;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    scrollToElement(id, 84);
   };
 
   return (
@@ -129,11 +127,14 @@ export const Header = () => {
               className="fixed inset-0 bg-black/65 backdrop-blur-xs cursor-pointer"
             />
             <motion.aside
+              ref={containerRef}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
               className="fixed top-0 right-0 bottom-0 w-[300px] max-w-[85vw] bg-[#172002] border-l border-[#A09048]/35 shadow-2xl flex flex-col justify-between p-6 text-white z-10"
+              role="dialog"
+              aria-modal="true"
               aria-label="Mobiles Menü"
             >
               <div className="space-y-6">
