@@ -4,14 +4,15 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Mail, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { siteContent } from '@/data/content';
-import { getMailtoHref } from '@/lib/email';
+import { composeLinkProps, isComposeExternal } from '@/lib/email';
 import { useFocusTrap } from '@/lib/useFocusTrap';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { scrollToElement } from '@/lib/scrollTo';
 
 export const HeroSection = () => {
   const { hero, company, navigation } = siteContent;
-  const mailtoHref = getMailtoHref();
+  const composeProps = composeLinkProps();
+  const composeExternal = isComposeExternal();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showStickyNav, setShowStickyNav] = useState(false);
   const { containerRef } = useFocusTrap(mobileMenuOpen);
@@ -128,12 +129,13 @@ export const HeroSection = () => {
 
               <div className="flex items-center gap-2">
                 <a
-                  href={mailtoHref}
+                  {...composeProps}
                   className="tech-cta-primary !h-10 !pl-4 !pr-1.5 !text-xs sm:!text-[13px]"
                 >
                   <span className="hidden sm:inline">{navigation.ctaLabel}</span>
                   <span className="sm:hidden">E-Mail</span>
-                  <span className="tech-ci !w-7 !h-7 shadow-sm">
+                  {composeExternal ? <span className="sr-only"> (öffnet in neuem Tab)</span> : null}
+                <span className="tech-ci !w-7 !h-7 shadow-sm">
                     <ArrowUpRight size={14} />
                   </span>
                 </a>
@@ -238,11 +240,12 @@ export const HeroSection = () => {
             {/* Top-Right Floating Actions: Email CTA + Mobile Menu (No White Notch) */}
             <div className="pr-4 sm:pr-7 pt-3 sm:pt-4 flex items-center gap-2 shrink-0">
               <a
-                href={mailtoHref}
+                {...composeProps}
                 className="tech-cta-primary !h-10 sm:!h-11 !pl-4 sm:!pl-5 !pr-1.5 !text-xs sm:!text-[13.5px]"
               >
                 <span className="hidden sm:inline">{navigation.ctaLabel}</span>
                 <span className="sm:hidden">E-Mail</span>
+                {composeExternal ? <span className="sr-only"> (öffnet in neuem Tab)</span> : null}
                 <span className="tech-ci !w-7 !h-7 sm:!w-8 sm:!h-8 shadow-sm">
                   <ArrowUpRight size={15} />
                 </span>
@@ -415,12 +418,13 @@ export const HeroSection = () => {
 
               <div className="pt-6 border-t border-[#A09048]/25 space-y-4">
                 <a
-                  href={mailtoHref}
+                  {...composeProps}
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center gap-2.5 h-12 px-5 rounded-full bg-[#A09048] hover:bg-[#889028] text-[#172002] hover:text-white font-spartan font-black text-sm uppercase tracking-wider transition-colors"
                 >
                   <Mail size={16} />
                   <span>{navigation.ctaLabel}</span>
+                  {composeExternal ? <span className="sr-only"> (öffnet in neuem Tab)</span> : null}
                 </a>
                 <p className="text-xs text-[#F4F2E6]/70 text-center">
                   {company.street} · {company.postalCity}

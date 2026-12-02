@@ -190,7 +190,7 @@ export const ProjectsSection = () => {
         <article className="h-full flex flex-col justify-between rounded-[28px] bg-white border border-[#A09048]/18 hover:border-[#889028] shadow-[0_12px_32px_-16px_rgba(56,72,8,0.12)] hover:shadow-[0_20px_40px_-16px_rgba(56,72,8,0.18)] transition-all duration-300 p-4 sm:p-5">
           <div className="flex flex-col">
             {/* Standalone Rounded Photo (Fixed uniform aspect ratio) */}
-            <div className="relative aspect-[4/3] w-full rounded-[22px] overflow-hidden bg-[#F4F2E6] border border-[#A09048]/15 mb-4">
+            <div className="relative aspect-video w-full rounded-[22px] overflow-hidden bg-[#F4F2E6] border border-[#A09048]/15 mb-4">
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -209,13 +209,65 @@ export const ProjectsSection = () => {
               <span className="block font-spartan font-bold text-[11px] uppercase tracking-[0.12em] text-[#889028]">
                 Projekt {String(idx + 1).padStart(2, '0')}
               </span>
-              <h3 className="font-spartan font-bold text-xl sm:text-[22px] text-[#172002] leading-snug min-h-[54px] flex items-center">
+              {/* Same reasoning as the description below: the min-height aligns
+                  cards that end at the description, but on a card with a link
+                  list it just pads a one-line heading top and bottom. */}
+              <h3
+                className={`font-spartan font-bold text-xl sm:text-[22px] text-[#172002] leading-snug flex items-center ${
+                  project.groups?.length ? '' : 'min-h-[54px]'
+                }`}
+              >
                 {project.title}
               </h3>
-              <p className="text-sm text-[#585828] leading-relaxed min-h-[110px]">
+              {/* The min-height keeps the CTA buttons aligned across cards that
+                  end at the description. A card with a link list below it gets
+                  its height from that list instead, so the floor would only
+                  leave dead space above the list. */}
+              <p
+                className={`text-sm text-[#585828] leading-relaxed ${
+                  project.groups?.length ? '' : 'min-h-[110px]'
+                }`}
+              >
                 {project.description}
               </p>
             </div>
+
+            {/* Optional link list — currently only the Facebook card has one.
+                Rendered as wrapping chips rather than full-width rows: the row
+                is `items-stretch`, so every extra pixel on this card makes all
+                five taller and risks clipping inside the pinned panel. */}
+            {project.groups?.length ? (
+              <div className="mt-2 pt-2 px-1 border-t border-[#A09048]/20">
+                {project.groupsTitle ? (
+                  <h4 className="font-spartan font-bold text-[10px] uppercase tracking-[0.12em] text-[#889028] mb-1">
+                    {project.groupsTitle}
+                  </h4>
+                ) : null}
+
+                <ul className="list-none m-0 p-0 flex flex-wrap gap-1">
+                  {project.groups.map((group) => (
+                    <li key={group.url}>
+                      <a
+                        href={group.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={group.note ? `${group.label} — ${group.note}` : group.label}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-full border border-[#A09048]/30 bg-[#F4F2E6]/60 hover:bg-[#384808] hover:border-[#384808] text-[11px] font-semibold leading-none text-[#384808] hover:text-white transition-colors"
+                      >
+                        <span>{group.label}</span>
+                        {/* Note sits inside its chip rather than on a footnote
+                            line, which would cost another ~20px of card height. */}
+                        {group.note ? (
+                          <span className="font-normal opacity-70">· {group.note}</span>
+                        ) : null}
+                        <ArrowUpRight size={10} className="shrink-0 opacity-70" />
+                        <span className="sr-only"> (öffnet in neuem Tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           {/* Action Link (100% Identical Button on All Cards) */}

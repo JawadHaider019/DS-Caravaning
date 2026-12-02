@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Mail, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { siteContent } from '@/data/content';
-import { getMailtoHref } from '@/lib/email';
+import { composeLinkProps, isComposeExternal } from '@/lib/email';
 import { useFocusTrap } from '@/lib/useFocusTrap';
 import { scrollToElement } from '@/lib/scrollTo';
 
@@ -14,7 +14,8 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-  const mailtoHref = getMailtoHref();
+  const composeProps = composeLinkProps();
+  const composeExternal = isComposeExternal();
   const { containerRef } = useFocusTrap(mobileMenuOpen);
   const isHome = pathname === '/';
 
@@ -91,12 +92,13 @@ export const Header = () => {
           {/* Actions: Email Button (always visible) + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
-              href={mailtoHref}
+              {...composeProps}
               className="tech-cta-primary !h-10 !pl-4 !pr-1.5 !text-xs sm:!text-[13px]"
             >
               <span className="hidden sm:inline">{siteContent.navigation.ctaLabel}</span>
               <span className="sm:hidden">E-Mail</span>
-              <span className="tech-ci !w-7 !h-7 shadow-sm">
+              {composeExternal ? <span className="sr-only"> (öffnet in neuem Tab)</span> : null}
+                <span className="tech-ci !w-7 !h-7 shadow-sm">
                 <ArrowUpRight size={14} />
               </span>
             </a>
@@ -169,12 +171,13 @@ export const Header = () => {
 
               <div className="pt-6 border-t border-[#A09048]/25 space-y-4">
                 <a
-                  href={mailtoHref}
+                  {...composeProps}
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center gap-2.5 h-12 px-5 rounded-full bg-[#A09048] hover:bg-[#889028] text-[#172002] hover:text-white font-spartan font-black text-sm uppercase tracking-wider transition-colors"
                 >
                   <Mail size={16} />
                   <span>{siteContent.navigation.ctaLabel}</span>
+                  {composeExternal ? <span className="sr-only"> (öffnet in neuem Tab)</span> : null}
                 </a>
                 <p className="text-xs text-[#F4F2E6]/70 text-center">
                   {siteContent.company.street} · {siteContent.company.postalCity}

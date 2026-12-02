@@ -23,6 +23,12 @@ export const siteContent = {
     user: 'info',
     domain: 'ds-caravaning.de',
     subject: 'Anfrage über die Website',
+    // Ziel der "E-Mail schreiben"-Buttons:
+    //   'gmail'  → Gmail-Compose-Fenster im neuen Tab
+    //   'client' → Standard-Mailprogramm des Geräts (mailto:)
+    // Hinweis: 'gmail' zwingt auch Outlook-, GMX- oder Web.de-Nutzer zu Gmail
+    // und verlangt einen angemeldeten Google-Account.
+    composeWith: 'gmail',
   },
 
   // --------------------------------------------------------------------------
@@ -198,14 +204,43 @@ export const siteContent = {
         id: 'facebook-projekte',
         category: 'Social Media',
         title: 'Weitere Projekte auf Facebook',
+        // Kürzer gehalten als die übrigen Karten, weil darunter noch die
+        // Gruppenliste folgt und alle Karten gleich hoch gestreckt werden.
         description:
-          'Aktuelle Einblicke hinter die Kulissen, Community-Diskussionen, Neuigkeiten aus der Caravan-Branche sowie weitere spannende Initiativen von DS-Caravaning und dem CVB direkt auf Facebook entdecken und vernetzen.',
+          'Einblicke, Community-Diskussionen und Branchen-News — direkt auf Facebook.',
         image: '/images/ds_caravaning_hero.jpg',
         imageAlt: 'Weitere Projekte der DS-Caravaning GmbH auf Facebook',
         links: [
           {
             label: 'Zur Facebook-Seite',
             url: 'https://www.facebook.com/caravanvermieterbund',
+          },
+        ],
+        // Zusätzliche Linkliste, die nur auf dieser Karte erscheint.
+        // `note` ist optional und wird als kleiner Zusatz hinter dem Namen gezeigt.
+        groupsTitle: 'Unsere Facebook-Gruppen',
+        groups: [
+          {
+            label: 'Marktplatz',
+            // Kurz halten: erscheint direkt im Chip, lange Zusätze machen die Karte höher.
+            note: 'mit Campuna',
+            url: 'https://www.facebook.com/groups/448120630711879',
+          },
+          {
+            label: 'Wellness-Stellplatz',
+            url: 'https://www.facebook.com/groups/WellnessStellplatz',
+          },
+          {
+            label: 'Womo-Vermieter-Vorstellung',
+            url: 'https://www.facebook.com/groups/WomoVermieterVorstellung',
+          },
+          {
+            label: 'Stellplatz-Info',
+            url: 'https://www.facebook.com/groups/Stellplatzinfo',
+          },
+          {
+            label: 'Stellplatz-Vorstellungen',
+            url: 'https://www.facebook.com/groups/Stellplatzvorstellungen',
           },
         ],
       },

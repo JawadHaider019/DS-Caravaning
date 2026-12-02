@@ -3,7 +3,7 @@
 import React from 'react';
 import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { siteContent } from '@/data/content';
-import { getEmailAddress, getMailtoHref } from '@/lib/email';
+import { getEmailAddress, getMailtoHref, composeLinkProps, isComposeExternal } from '@/lib/email';
 import { ScrollReveal } from './ScrollReveal';
 
 /**
@@ -15,6 +15,8 @@ export const ContactSection = () => {
   const { contact, company } = siteContent;
   const emailAddress = getEmailAddress();
   const mailtoHref = getMailtoHref(emailAddress);
+  const composeProps = composeLinkProps(emailAddress);
+  const composeExternal = isComposeExternal();
 
   return (
     <section id="kontakt" className="pt-4 sm:pt-5 lg:pt-6 pb-14 sm:pb-20 lg:pb-24 bg-[#FFFFFF] w-full max-w-full overflow-hidden">
@@ -50,11 +52,15 @@ export const ContactSection = () => {
 
                 {/* Left Section Bottom Action Buttons */}
                 <div className="pt-8 sm:pt-10 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4 mt-auto">
+                  {/* Action button → compose target (Gmail, if configured). */}
                   <a
-                    href={mailtoHref}
+                    {...composeProps}
                     className="inline-flex items-center justify-between gap-4 h-12 pl-6 pr-2 rounded-full bg-[#A09048] hover:bg-[#889028] text-[#172002] hover:text-white font-spartan font-extrabold text-sm sm:text-[15px] tracking-tight transition-all duration-300 shadow-md group cursor-pointer shrink-0"
                   >
                     <span>{contact.buttonLabel}</span>
+                    {composeExternal ? (
+                      <span className="sr-only"> (öffnet in neuem Tab)</span>
+                    ) : null}
                     <span className="w-8 h-8 rounded-full bg-[#172002] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
                       <ArrowUpRight size={16} />
                     </span>
